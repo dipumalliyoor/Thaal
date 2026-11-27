@@ -16,6 +16,11 @@ jobs:
             if [ -z "$f" ]; then echo "::error::package.json not found. Upload the files from inside the thaal-app folder."; ls -la; exit 1; fi
             echo "App folder: $(dirname "$f")"; cp -r "$(dirname "$f")"/. .
           fi
+          if [ -f thaal-src.zip ]; then
+            if command -v unzip >/dev/null; then unzip -o -q thaal-src.zip; else 7z x -y thaal-src.zip >/dev/null; fi
+            echo "Unpacked thaal-src.zip"
+          fi
+          if [ ! -d www ]; then echo "::error::The www folder is missing. Upload thaal-src.zip to the repository."; ls -la; exit 1; fi
           ls -la
       - uses: actions/setup-node@v5
         with: { node-version: 20 }
@@ -45,6 +50,11 @@ jobs:
             if [ -z "$f" ]; then echo "::error::package.json not found. Upload the files from inside the thaal-app folder."; ls -la; exit 1; fi
             echo "App folder: $(dirname "$f")"; cp -r "$(dirname "$f")"/. .
           fi
+          if [ -f thaal-src.zip ]; then
+            if command -v unzip >/dev/null; then unzip -o -q thaal-src.zip; else 7z x -y thaal-src.zip >/dev/null; fi
+            echo "Unpacked thaal-src.zip"
+          fi
+          if [ ! -d www ]; then echo "::error::The www folder is missing. Upload thaal-src.zip to the repository."; ls -la; exit 1; fi
           ls -la
       - uses: actions/setup-node@v5
         with: { node-version: 20 }
