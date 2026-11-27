@@ -1,0 +1,39 @@
+{
+  "name": "thaal-pdf-reader",
+  "productName": "Thaal PDF Reader",
+  "version": "1.0.0",
+  "description": "PDF reader for phone and computer",
+  "main": "desktop/main.js",
+  "author": "Thaal",
+  "license": "Apache-2.0",
+  "scripts": {
+    "web": "npx --yes http-server www -p 8080 -c-1",
+    "desktop": "electron .",
+    "build:win": "electron-builder --win nsis portable",
+    "build:mac": "electron-builder --mac dmg",
+    "build:linux": "electron-builder --linux AppImage",
+    "android:init": "npx cap add android && npx capacitor-assets generate --android",
+    "android:sync": "npx cap sync android",
+    "android:open": "npx cap open android"
+  },
+  "devDependencies": {
+    "@capacitor/android": "^6.2.0",
+    "@capacitor/assets": "^3.0.5",
+    "@capacitor/cli": "^6.2.0",
+    "@capacitor/core": "^6.2.0",
+    "electron": "^33.2.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "app.thaal.reader",
+    "productName": "Thaal PDF Reader",
+    "files": ["desktop/**/*", "www/**/*", "package.json"],
+    "directories": { "output": "dist", "buildResources": "desktop" },
+    "fileAssociations": [{ "ext": "pdf", "name": "PDF document", "description": "PDF document", "role": "Viewer" }],
+    "win": { "icon": "desktop/icon.png", "target": ["nsis", "portable"] },
+    "nsis": { "oneClick": false, "allowToChangeInstallationDirectory": true, "shortcutName": "Thaal PDF Reader" },
+    "portable": { "artifactName": "Thaal-PDF-Reader-portable-${version}.exe" },
+    "mac": { "icon": "assets/icon.png", "category": "public.app-category.productivity" },
+    "linux": { "icon": "assets/icon.png", "category": "Office" }
+  }
+}
