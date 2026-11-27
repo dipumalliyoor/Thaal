@@ -7,10 +7,19 @@ jobs:
   android:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
+      - name: Find the app folder
+        shell: bash
+        run: |
+          if [ ! -f package.json ]; then
+            f=$(find . -name package.json -not -path "*/node_modules/*" | head -1)
+            if [ -z "$f" ]; then echo "::error::package.json not found. Upload the files from inside the thaal-app folder."; ls -la; exit 1; fi
+            echo "App folder: $(dirname "$f")"; cp -r "$(dirname "$f")"/. .
+          fi
+          ls -la
+      - uses: actions/setup-node@v5
         with: { node-version: 20 }
-      - uses: actions/setup-java@v4
+      - uses: actions/setup-java@v5
         with: { distribution: temurin, java-version: 17 }
       - uses: android-actions/setup-android@v3
       - run: npm install --no-audit --no-fund
@@ -27,8 +36,17 @@ jobs:
   windows:
     runs-on: windows-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
+      - name: Find the app folder
+        shell: bash
+        run: |
+          if [ ! -f package.json ]; then
+            f=$(find . -name package.json -not -path "*/node_modules/*" | head -1)
+            if [ -z "$f" ]; then echo "::error::package.json not found. Upload the files from inside the thaal-app folder."; ls -la; exit 1; fi
+            echo "App folder: $(dirname "$f")"; cp -r "$(dirname "$f")"/. .
+          fi
+          ls -la
+      - uses: actions/setup-node@v5
         with: { node-version: 20 }
       - run: npm install --no-audit --no-fund
       - run: npx electron-builder --win nsis portable --publish never
